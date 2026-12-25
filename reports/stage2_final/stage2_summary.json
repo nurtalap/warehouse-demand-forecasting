@@ -1,0 +1,16 @@
+{
+  "expected_tables": 21,
+  "integrated_tables": 21,
+  "gold_tables": 21,
+  "gold_rows": 1865323,
+  "exact_duplicates_removed": 15,
+  "invalid_type_rows": 4,
+  "quarantined_business_rows": 32,
+  "failed_gold_key_checks": 0,
+  "missing_demand_observations": 4,
+  "missing_inventory_observations": 5,
+  "pending_ocr_documents": 4,
+  "ocr_application_issues": 0,
+  "inventory_reconciliation_issues": 5,
+  "demand_reconciliation_issues": 5
+}

@@ -1,0 +1,121 @@
+{
+  "stage": 5,
+  "data_type": "synthetic warehouse",
+  "test_start": "2025-07-01",
+  "test_end": "2025-12-31",
+  "test_rows": 248486,
+  "sku_count": 100,
+  "training_performed": false,
+  "point_test_metrics": [
+    {
+      "target": "daily",
+      "forecast": "point",
+      "n": 248486,
+      "MAE": 32.568591828150794,
+      "RMSE": 51.13002532229774,
+      "WAPE": 29.15370829720975,
+      "MAPE": 41.76023590852854,
+      "SMAPE": 31.436597257954258,
+      "Bias": -4.217493455440904,
+      "R2": 0.7155540993949607,
+      "MASE": 0.7967491193054665,
+      "eligible_n": 248486,
+      "excluded_n": 0
+    },
+    {
+      "target": "daily",
+      "forecast": "p50",
+      "n": 248486,
+      "MAE": 32.92974986468784,
+      "RMSE": 52.992476639799584,
+      "WAPE": 29.47699817421614,
+      "MAPE": 40.2124994793563,
+      "SMAPE": 31.32062245632479,
+      "Bias": -7.685151298686534,
+      "R2": 0.6944543552861531,
+      "MASE": 0.7972360437333101,
+      "eligible_n": 248486,
+      "excluded_n": 0
+    },
+    {
+      "target": "cumulative",
+      "forecast": "point",
+      "n": 248395,
+      "MAE": 116.5711980222219,
+      "RMSE": 202.81151270545374,
+      "WAPE": 14.259716560713615,
+      "MAPE": 19.04161077425457,
+      "SMAPE": 17.804284982845065,
+      "Bias": -26.897071077757836,
+      "R2": 0.9383326020433016,
+      "MASE": 1.0438259883626018,
+      "eligible_n": 248395,
+      "excluded_n": 91
+    },
+    {
+      "target": "cumulative",
+      "forecast": "p50",
+      "n": 248395,
+      "MAE": 122.88521461048376,
+      "RMSE": 235.4123114739465,
+      "WAPE": 15.032086480863997,
+      "MAPE": 18.374461379461813,
+      "SMAPE": 17.01083727821531,
+      "Bias": -41.65305272313741,
+      "R2": 0.9169138264510781,
+      "MASE": 1.047684243212011,
+      "eligible_n": 248395,
+      "excluded_n": 91
+    }
+  ],
+  "quantile_test_metrics": [
+    {
+      "target": "daily",
+      "n": 248486,
+      "PICP_pct": 77.56533567283469,
+      "mean_width": 94.821162495137,
+      "below_P10_pct": 11.104448540360423,
+      "above_P90_pct": 11.33021578680489,
+      "raw_crossing_pct": 0.0,
+      "post_crossing_pct": 0.0,
+      "pinball_p10": 6.454647027060902,
+      "calibration_p10_pct": 11.104448540360423,
+      "pinball_p50": 16.46487493234392,
+      "calibration_p50_pct": 50.002817060116065,
+      "pinball_p90": 8.551657732945694,
+      "calibration_p90_pct": 88.66978421319511
+    },
+    {
+      "target": "cumulative",
+      "n": 248395,
+      "PICP_pct": 74.66615672618208,
+      "mean_width": 325.02358110323115,
+      "below_P10_pct": 13.302602709394312,
+      "above_P90_pct": 12.0312405644236,
+      "raw_crossing_pct": 0.0004025845930876225,
+      "post_crossing_pct": 0.0,
+      "pinball_p10": 23.952096698234655,
+      "calibration_p10_pct": 13.302602709394312,
+      "pinball_p50": 61.44260730524188,
+      "calibration_p50_pct": 51.07027114072344,
+      "pinball_p90": 34.03488348984744,
+      "calibration_p90_pct": 87.9687594355764
+    }
+  ],
+  "financial_assumptions": {
+    "shortage": "unit contribution margin proxy for permanent unmet demand, not realized loss",
+    "excess": "holding cost per unit per day \u00d7 assumed holding days",
+    "holding_day_sensitivity": [
+      1,
+      7,
+      14
+    ],
+    "main_financial_grain": "daily forecast horizon 1",
+    "source_table": "gold.fact_price_history",
+    "scope": "forecast exposure only; no policy comparison"
+  },
+  "historical_snapshot_status": "Historical stock position evaluated; zero closing inventory is not necessarily a stockout.",
+  "test_dataset_sha256": "876611725da509aebec80481af8ed2bc5d7f6f70ddadfe8afdc062b6c0ffacb9",
+  "point_artifact_sha256": "23d6221d58ccd554665a20b7dc13f8a7d5ed5c3476c52e9cd6388ffbe0aeab0f",
+  "next_stage": "Stage 6 MLOps; Stage 7 inventory optimization and policy simulation"
+}

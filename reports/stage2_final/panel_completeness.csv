@@ -1,0 +1,3 @@
+panel,expected_rows,observed_rows,missing_rows
+demand,767200,767196,4
+inventory,109600,109595,5

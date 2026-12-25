@@ -1,0 +1,87 @@
+{
+  "total_forecasting_rows": 1534400,
+  "candidate_features": 49,
+  "features_after_quality_filtering": 47,
+  "features_after_correlation_filtering": 40,
+  "forecast_horizon": 14,
+  "prediction_targets": [
+    "target_daily_demand",
+    "target_cumulative_demand"
+  ],
+  "selected_features": [
+    "forecast_horizon",
+    "product_id",
+    "target_month",
+    "target_weekday",
+    "weekday_sin",
+    "month_sin",
+    "month_cos",
+    "category",
+    "planned_discount_pct",
+    "known_promotion",
+    "weekday_cos",
+    "known_special_event",
+    "target_is_holiday",
+    "rolling_max_28",
+    "rolling_mean_14",
+    "rolling_max_7",
+    "unit_volume_m3",
+    "base_selling_price_kzt",
+    "rolling_std_14",
+    "rolling_min_28",
+    "rolling_min_7",
+    "demand_lag_3",
+    "demand_lag_1",
+    "rolling_std_7",
+    "demand_lag_2",
+    "demand_lag_7",
+    "demand_lag_14",
+    "demand_lag_28",
+    "demand_lag_21",
+    "demand_lag_56",
+    "recent_demand_change",
+    "trend_7_vs_28",
+    "temperature_lag_7",
+    "price_change_7d",
+    "precipitation_lag_7",
+    "temperature_lag_1",
+    "precipitation_lag_1",
+    "target_is_weekend",
+    "lag_1_missing",
+    "observed_days_last_28"
+  ],
+  "split_summary": [
+    {
+      "split": "excluded",
+      "rows": 105700,
+      "origin_start": "2023-01-01 00:00:00",
+      "target_end": "2026-01-13 00:00:00",
+      "valid_daily_targets": 96600,
+      "valid_cumulative_targets": 96509
+    },
+    {
+      "split": "test",
+      "rows": 248500,
+      "origin_start": "2025-07-01 00:00:00",
+      "target_end": "2025-12-31 00:00:00",
+      "valid_daily_targets": 248486,
+      "valid_cumulative_targets": 248395
+    },
+    {
+      "split": "train",
+      "rows": 935900,
+      "origin_start": "2023-02-26 00:00:00",
+      "target_end": "2024-12-31 00:00:00",
+      "valid_daily_targets": 935830,
+      "valid_cumulative_targets": 935375
+    },
+    {
+      "split": "validation",
+      "rows": 244300,
+      "origin_start": "2025-01-01 00:00:00",
+      "target_end": "2025-06-30 00:00:00",
+      "valid_daily_targets": 244258,
+      "valid_cumulative_targets": 244076
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+removed_feature,retained_feature,absolute_correlation
+rolling_mean_28,rolling_mean_14,0.9809392103784231
+rolling_mean_56,rolling_mean_14,0.9583528064133071
+rolling_mean_7,rolling_mean_14,0.973281396132545
+rolling_std_28,rolling_max_28,0.962219155978709
+price_lag_7,base_selling_price_kzt,0.9935114634242705
+price_lag_1,base_selling_price_kzt,0.9937814809343242
+target_day_of_year,target_month,0.996055443179222

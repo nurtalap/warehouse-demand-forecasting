@@ -1,0 +1,43 @@
+services:
+  api:
+    build: .
+    image: warehouse-forecast-stage6:local
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      PROJECT_ROOT: /project
+    volumes:
+      - ../..:/project:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=5).read()"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+  dashboard:
+    build: .
+    image: warehouse-forecast-stage6:local
+    command: ["streamlit", "run", "dashboard.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+  mlflow:
+    profiles: ["tracking"]
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    volumes:
+      - ../..:/content/drive/MyDrive/ML_FINAL_PROJECT:ro
+    ports:
+      - "127.0.0.1:5000:5000"
+    command:
+      - sh
+      - -c
+      - >
+        cp /content/drive/MyDrive/ML_FINAL_PROJECT/mlflow/stage6/mlflow.db /tmp/stage6.db &&
+        mlflow server --backend-store-uri sqlite:////tmp/stage6.db --host 0.0.0.0 --port 5000
