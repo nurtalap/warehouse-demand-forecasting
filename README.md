@@ -37,6 +37,10 @@ Test period: 2025-07-01 to 2025-12-31. Daily evaluation uses 248,486 rows and cu
 - `src/stage6/`: reusable batch inference and monitoring implementation.
 - `deployment/stage6/`: FastAPI, Streamlit and Docker Compose source.
 
+## Project data and artifacts (Google Drive)
+
+Large files are stored separately in the original [ML_FINAL_PROJECT Google Drive folder](https://drive.google.com/drive/folders/1wo2x_bcjfYVkKVw1zAsdfVwu6s2wnLIc). This includes the synthetic source archive, engineered datasets, DuckDB warehouse, trained model artifacts, predictions and MLflow history. Access is subject to the owner's existing Google Drive permissions; request access if needed. The GitHub repository does not duplicate these large files.
+
 ## Reproduce in Colab
 
 1. Restore the original synthetic data archive `Stage2_Full_Synthetic_Raw_Data.zip` into `/content/drive/MyDrive/ML_FINAL_PROJECT`. The provided Stage 2 notebook ingests the original archive; the generation script/data archive itself is not included in this public checkpoint.
@@ -45,7 +49,7 @@ Test period: 2025-07-01 to 2025-12-31. Daily evaluation uses 248,486 rows and cu
 4. Run Stage 5 evaluation; the copied notebook includes the nullable-stock dtype fix used in the successful evaluation.
 5. Run Stage 6 MLOps, then Stage 6B. Packaging copies the trained models into a versioned native registry; Stage 6B tests the API and creates the portable local Docker bundle. Stage 4 and 5 notebooks were separated so the Stage 4 copy does not execute the Stage 5 launcher automatically.
 
-Raw source exports, large data/database files, model binaries, private Drive references, and MLflow database/artifacts are intentionally not committed. Saved reports document the existing results; exact end-to-end reruns require the original project data and model artifacts. No `.gitignore` was added; files were selected explicitly.
+Raw source exports, large data/database files, model binaries, and MLflow database/artifacts are intentionally not committed. Saved reports document the existing results; exact end-to-end reruns require the original project data and model artifacts. No `.gitignore` was added; files were selected explicitly.
 
 ## Architecture
 
